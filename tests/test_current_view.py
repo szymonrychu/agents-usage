@@ -1,10 +1,14 @@
 from datetime import UTC, datetime, timedelta, timezone
 
+import pytest
+
 from agents_usage.api.schemas import CurrentView, LastProbeView, LastSampleView, WindowView
 from agents_usage.api.usage import current_view
 from agents_usage.db.probes import ProbeRow
 from agents_usage.db.readings import WindowGroup
 from agents_usage.db.samples import SampleRow
+
+pytestmark = pytest.mark.critical
 
 NOW = datetime(2026, 11, 1, 12, 0, tzinfo=UTC)
 STALE = 1800

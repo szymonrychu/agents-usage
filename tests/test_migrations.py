@@ -7,6 +7,8 @@ import pytest
 
 from agents_usage.db.migrate import migrate
 
+pytestmark = pytest.mark.critical
+
 NOW = "2026-11-01T12:00:00Z"
 RESET = "2026-11-01T17:00:00Z"
 

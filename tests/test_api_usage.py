@@ -5,12 +5,15 @@ import random
 import re
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from conftest import SERVICE_TOKEN, asgi_client
 
 from agents_usage.api.app import PREFIX, create_service_app
 from agents_usage.api.ranges import bucket_seconds
 from agents_usage.db import probes, readings, samples
 from agents_usage.parser import Window
+
+pytestmark = pytest.mark.critical
 
 CURRENT = f"{PREFIX}/current"
 HISTORY = f"{PREFIX}/history"

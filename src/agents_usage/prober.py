@@ -216,7 +216,7 @@ async def _prune(pool: AsyncConnectionPool, settings: Settings) -> None:
         log.info("pruned %d old probes", removed)
 
 
-async def run_prober(
+async def run_prober(  # noqa: C901
     pool: AsyncConnectionPool,
     settings: Settings,
     stop: asyncio.Event,

@@ -2,6 +2,13 @@
 
 Lessons that outlive a session. Newest first.
 
+## 2026-11-28 - tests and lint tightened (S-99)
+
+- Markers unit, integration, e2e, live, critical registered with `--strict-markers`; `test:critical` (`pytest -m critical`) and a CI `test-critical` job run the fast lane (ingest, marks, migrations, usage reads, current view).
+- Deleted config/structure tests: settings defaults and refusals, chart render (test:chart and its CI step gone, lint:chart kept), CI workflow shape, Dockerfile pins, README text; kept the openapi snapshot, route sets and the chart-version.sh script test.
+- ruff gained C90, PLR0911/0912/0915, RET, ERA (mccabe 10); two existing complexity hits baselined with noqa, no new ones.
+- The release job calls agents-common `next-version` (pinned v0.23.0, via pipx); scripts/next_version.py and its test are gone.
+
 ## 2026-11-02 - plausibility bound on a window's resets_at
 
 - One bad or forged sample with a far-future `resets_at` became the current window for days (`current_view` keeps the newest reset per metric). `parser._windows` now drops a window whose reset is more than `MAX_RESET_AHEAD` (8 days) after the sample's observed time, or more than `RESET_PAST_SKEW` (60 s) before it, and logs one warning per sample with the count, metrics and resets. The rest of the sample is kept; a sample left with no window is the existing 422 `no_windows` (ingest) or an ok probe with no windows.

@@ -8,6 +8,8 @@ import pytest
 from agents_usage import marks
 from agents_usage.marks import Mark
 
+pytestmark = pytest.mark.critical
+
 A, B, C, D = (uuid.UUID(int=n) for n in (1, 2, 3, 4))
 PRESET = uuid.UUID("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa")
 AGENT = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"

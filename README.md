@@ -19,7 +19,7 @@ Run from this directory with mise:
 - `mise run test` - unit tests (the Postgres-backed ones need Docker)
 - `mise run lint` - ruff check and format check
 - `mise run fmt` - ruff format
-- `mise run test:chart` - chart render tests
+- `mise run test:critical` - the critical fast lane
 - `mise run lint:chart` - `helm lint` of the chart
 
 ## Commands
