@@ -12,6 +12,8 @@ from psycopg.errors import UntranslatableCharacter
 from agents_usage import runtime
 from agents_usage.api.app import create_app, create_service_app
 
+pytestmark = pytest.mark.critical
+
 FIXTURES = Path(__file__).parent / "fixtures"
 RATE_LIMITS = json.loads((FIXTURES / "statusline-rate-limits.json").read_text())
 BODY = {"agent": "agent-x-0", "cli_version": "2.1.304", "rate_limits": RATE_LIMITS}

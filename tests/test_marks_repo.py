@@ -3,9 +3,13 @@
 import uuid
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from agents_usage import marks
 from agents_usage.db import marks as repo
 from agents_usage.marks import Mark
+
+pytestmark = pytest.mark.critical
 
 NOW = datetime(2026, 11, 1, 12, 0, tzinfo=UTC)
 A, B, C, D = (uuid.UUID(int=n) for n in (1, 2, 3, 4))
