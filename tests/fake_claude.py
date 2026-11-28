@@ -27,7 +27,7 @@ def _exec_env_keys() -> list[str]:
     return sorted(item.split(b"=", 1)[0].decode() for item in raw.split(b"\0") if item)
 
 
-def main() -> int:
+def main() -> int:  # noqa: PLR0911
     mode = os.environ.get("FAKE_MODE", "fixture")
     token = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "")
     if mode == "fixture":
